@@ -6,9 +6,10 @@ lamps                                                       H. Brockhaus
 Internet-Draft                                               H. Aschauer
 Obsoletes: 9481 (if approved)                                    Siemens
 Updates: 9810 (if approved)                                 M. Ounsworth
-Intended status: Standards Track                                 J. Gray
-Expires: 27 December 2026                                        Entrust
-                                                            25 June 2026
+Intended status: Standards Track                 Cryptic Forest Software
+Expires: 6 June 2027                                             J. Gray
+                                                                 Entrust
+                                                         3 December 2026
 
 
             Certificate Management Protocol (CMP) Algorithms
@@ -49,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 December 2026.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -96,7 +97,8 @@ Table of Contents
        4.4.1.  AES Key Wrap
      4.5.  Key Derivation Algorithms
        4.5.1.  Key Derivation with Password Recipient Info
-       4.5.2.  Key Derivation with KEM Recipient Info
+       4.5.2.  Key Derivation with Key Agreement and KEM Recipient
+               Info
    5.  Content-Encryption Algorithms
      5.1.  AES-CBC
    6.  Message Authentication Code Algorithms
@@ -174,6 +176,8 @@ Table of Contents
       Section 4.2.1
 
    *  Added ML-DSA, Composite ML-DSA, SLH-DSA, and FN-DSA to Section 3
+
+   *  Removed Diffie-Hellman from Section 4
 
    *  Added RSA-KEM, ML-KEM, and Composite ML-KEM to the new Section 4.3
 
@@ -737,7 +741,8 @@ Table of Contents
       id-alg-ESDH OBJECT IDENTIFIER ::= { iso(1) member-body(2)
          us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) alg(3) 5 }
 
-   Specific conventions to be considered are specified in [RFC3370].
+   Specific conventions to be considered are specified in Section 4.1 of
+   [RFC3370].
 
 4.1.2.  ECDH
 
@@ -1012,17 +1017,20 @@ Table of Contents
    CMP implementations.
 
    The symmetric key-encryption algorithm is referenced in Section 7.2
-   and in the Lightweight CMP Profile [RFC9483] as KM_KW_ALG.
+   and in the Lightweight CMP Profile [RFC9483] as KM_KW_ALG an.
 
-   As the symmetric key-encryption key management technique is not used
-   by CMP, the symmetric key-encryption algorithm is only needed when
-   using the key agreement, password, or KEM-based key management
-   technique with CMS EnvelopedData [RFC5652][RFC9629].
+   Symmetric key-encryption algorithms are only used in CMP [RFC9810]
+   when using CMS EnvelopedData together with Key Agreement Recipient
+   Info [RFC5652], CMS Password Recipient Info [RFC5652], or CMS KEM
+   Recipient Info [RFC9629].
 
    Key wrap algorithm identifiers are located in the:
 
-   *  keyEncryptionAlgorithm field of KeyTransRecipientInfo,
-      KeyAgreeRecipientInfo, and PasswordRecipientInfo
+   *  KeyWrapAlgorithm OID in the parameters field of the
+      KeyEncryptionAlgorithmIdentifier in keyEncryptionAlgorithm of
+      KeyAgreeRecipientInfo (see Section 4.1)
+
+   *  keyEncryptionAlgorithm field of PasswordRecipientInfo
 
    *  wrap field of KEMRecipientInfo and CMSORIforKEMOtherInfo.
 
@@ -1037,7 +1045,7 @@ Table of Contents
    The AES encryption algorithm is defined in FIPS Pub 197
    [NIST.FIPS.197], and the key wrapping is defined in [RFC3394].
 
-   AES key encryption has the algorithm identifier:
+   The algorithm identifier for AES key encryption algorithm are:
 
       id-aes128-wrap OBJECT IDENTIFIER ::= { joint-iso-itu-t(2)
          country(16) us(840) organization(1) gov(101) csor(3)
@@ -1049,13 +1057,8 @@ Table of Contents
          country(16) us(840) organization(1) gov(101) csor(3)
          nistAlgorithm(4) aes(1) 45 }
 
-   The underlying encryption functions for the key wrap and content-
-   encryption algorithms (as specified in Section 5) and the key sizes
-   for the two algorithms MUST be the same (e.g., AES-128 key wrap
-   algorithm with AES-128 content-encryption algorithm); see [RFC6033].
-
-   Further conventions to be considered for AES key wrap are specified
-   in [RFC3394] and [RFC3565].
+   Specific conventions to be considered for AES key wrap are specified
+   in [RFC3565].
 
 4.5.  Key Derivation Algorithms
 
@@ -1068,11 +1071,12 @@ Table of Contents
 
    Key derivation algorithms are only used in CMP [RFC9810] when using
    CMS EnvelopedData together with CMS Password Recipient Info [RFC5652]
-   or together with CMS KEM Recipient Info [RFC9629].
+   or CMS KEM Recipient Info [RFC9629].
 
 4.5.1.  Key Derivation with Password Recipient Info
 
-   Key derivation algorithm identifiers are located in the:
+   Key derivation algorithm identifiers for use with with CMS Password
+   Recipient Info [RFC5652] are located in the:
 
    *  keyDerivationAlgorithm field of PasswordRecipientInfo.
 
@@ -1095,23 +1099,102 @@ Table of Contents
    Further conventions to be considered for PBKDF2 are specified in
    [RFC3370] and [RFC8018].
 
-4.5.2.  Key Derivation with KEM Recipient Info
+4.5.2.  Key Derivation with Key Agreement and KEM Recipient Info
 
-   Key derivation algorithm identifiers are located in the:
+   Key derivation algorithm identifiers for use with CMS KEM Recipient
+   Info [RFC9629] are located in the:
 
-   *  kdf field of KemBMParameter and KEMRecipientInfo.
+   *  keyEncryptionAlgorithm field of KeyAgreeRecipientInfo (combined
+      OID of key agreement and KDF, see Section 4.1)
 
-4.5.2.1.  HKDF with SHA2 and SHA3
+   *  kdf field of KemBMParameter and KEMRecipientInfo
 
-   [RFC8619], [RFC9709], and [RFC9688]
+4.5.2.1.  ANSI-X9.63-KDF
 
-4.5.2.2.  KMAC128 and KMAC256 as KDF
+   ANSI-X9.63-KDF key derivation function is based on a one-way hash
+   function defined in American National Standard X9.63 [ANSI.X9.63].
+
+   ANSI-X9.63-KDF key derivation function algorithm is identified in the
+   OID of the key agreement algorithm, see Section 4.1.
+
+   Further conventions to be considered for HKDF are specified in
+   [RFC8418].
+
+4.5.2.2.  HKDF with SHA2 and SHA3
+
+   HMAC-based Key Derivation Function (HKDF) is based on a one-way hash
+   function and described in [RFC5869].  HKDF is comprised of two steps:
+   HKDF-Extract followed by HKDF-Expand.
+
+   HKDF with SHA3 has the algorithm identifier:
+
+      id-alg-hkdf-with-sha3-224 OBJECT IDENTIFIER ::= { iso(1)
+         member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+         id-smime(16) alg(3) 32 }
+      id-alg-hkdf-with-sha3-256 OBJECT IDENTIFIER ::= { iso(1)
+         member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+         id-smime(16) alg(3) 33 }
+      id-alg-hkdf-with-sha3-384 OBJECT IDENTIFIER ::= { iso(1)
+         member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+         id-smime(16) alg(3) 34 }
+      id-alg-hkdf-with-sha3-512 OBJECT IDENTIFIER ::= { iso(1)
+         member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+         id-smime(16) alg(3) 35 }
+
+   Further conventions to be considered for HKDF with SHA3 are specified
+   in [RFC9688] and [RFC8418].
+
+   The attack described in [RFC9709] does not apply to usage of CMS in
+   CMP as long as signature or HMAC-based message protection protects
+   against the manipulation of algorithms used in CMS.  However, the
+   HKDF variants described may still be used.
+
+      id-alg-cek-hkdf-sha256 OBJECT IDENTIFIER ::= { iso(1)
+         member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+         id-smime(16) alg(3) 31 }
+
+   Further conventions to be considered for this variant of HKDF are
+   specified in [RFC9709].
+
+4.5.2.3.  KMAC128 and KMAC256 as KDF
+
+   [RFC9688] Password-based key derivation function 2 (PBKDF2) is
+   defined in [RFC8018].
+
+   PBKDF2 has the algorithm identifier:
+
+      id-PBKDF2 OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
+         rsadsi(113549) pkcs(1) pkcs-5(5) 12 }
+
+   Further conventions to be considered for PBKDF2 are specified in
+   [RFC3370] and [RFC8018].
+
+4.5.2.4.  KDF2 and KDF3 with SHA2 and SHA3
 
    [RFC9688]
 
-4.5.2.3.  KDF2 and KDF3 with SHA3
+   Appendix B.2 of [RFC5990] The object identifier for KDF2 (see [ANS-
+   X9.44]) is:
 
-   [RFC9688]
+     id-kdf-kdf2 OID ::= { x9-44-components kdf2(1) }
+
+   The object identifier for KDF3 (see [ANS-X9.44]) is:
+
+     id-kdf-kdf3 OID ::= { x9-44-components kdf3(2) }
+
+   The associated parameters identify the underlying hash function.  For
+   alignment with ANS X9.44, the hash function MUST be an ASC
+   X9-approved hash function, like.  However, other hash functions MAY
+   be used with CMS.  Password-based key derivation function 2 (PBKDF2)
+   is defined in [RFC8018].
+
+   PBKDF2 has the algorithm identifier:
+
+      id-PBKDF2 OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
+         rsadsi(113549) pkcs(1) pkcs-5(5) 12 }
+
+   Further conventions to be considered for PBKDF2 are specified in
+   [RFC3370] and [RFC8018].
 
 5.  Content-Encryption Algorithms
 
@@ -1710,20 +1793,27 @@ Table of Contents
 
 10.1.  Normative References
 
+   [ANSI.X9.63]
+              ANSI, "Public Key Cryptography for the Financial Services
+              Industry - Key Agreement and Key Transport Using Elliptic
+              Curve Cryptography", February 2017,
+              <https://webstore.ansi.org/standards/ascx9/
+              ansix9632011r2017>.
+
    [I-D.chen-lamps-cms-frodokem]
               Chen, M., Su, L., and G. WANG, "Use of FrodoKEM in the
               Cryptographic Message Syntax", Work in Progress, Internet-
-              Draft, draft-chen-lamps-cms-frodokem-00, 12 February 2026,
+              Draft, draft-chen-lamps-cms-frodokem-01, 4 July 2026,
               <https://datatracker.ietf.org/doc/html/draft-chen-lamps-
-              cms-frodokem-00>.
+              cms-frodokem-01>.
 
    [I-D.ietf-lamps-cms-composite-kem]
               Van Geest, D., Ounsworth, M., Gray, J., and J. Klaußner,
               "Composite ML-KEM for use in Cryptographic Message Syntax
               (CMS)", Work in Progress, Internet-Draft, draft-ietf-
-              lamps-cms-composite-kem-01, 6 May 2026,
+              lamps-cms-composite-kem-04, 15 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              cms-composite-kem-01>.
+              cms-composite-kem-04>.
 
    [I-D.ietf-lamps-cms-composite-sigs]
               Ounsworth, M., Gray, J., Klaußner, J., and D. Van Geest,
@@ -1755,9 +1845,9 @@ Table of Contents
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
               Fluhrer, "Composite ML-KEM for use in X.509 Public Key
               Infrastructure", Work in Progress, Internet-Draft, draft-
-              ietf-lamps-pq-composite-kem-16, 15 June 2026,
+              ietf-lamps-pq-composite-kem-23, 14 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              pq-composite-kem-16>.
+              pq-composite-kem-23>.
 
    [I-D.ietf-lamps-pq-composite-sigs]
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
@@ -1780,9 +1870,8 @@ Table of Contents
               Smyslov, V., "Internet X.509 Public Key Infrastructure -
               Algorithm Identifiers for FrodoKEM", Work in Progress,
               Internet-Draft, draft-smyslov-lamps-frodokem-certificates-
-              01, 20 February 2026,
-              <https://datatracker.ietf.org/doc/html/draft-smyslov-
-              lamps-frodokem-certificates-01>.
+              03, 6 July 2026, <https://datatracker.ietf.org/doc/html/
+              draft-smyslov-lamps-frodokem-certificates-03>.
 
    [ISO.18033-2]
               ISO/IEC, "Information technology -- Security techniques --
@@ -1971,6 +2060,11 @@ Table of Contents
               Additional Algorithms and Identifiers for DSA and ECDSA",
               RFC 5758, DOI 10.17487/RFC5758, January 2010,
               <https://www.rfc-editor.org/rfc/rfc5758>.
+
+   [RFC5869]  Krawczyk, H. and P. Eronen, "HMAC-based Extract-and-Expand
+              Key Derivation Function (HKDF)", RFC 5869,
+              DOI 10.17487/RFC5869, May 2010,
+              <https://www.rfc-editor.org/rfc/rfc5869>.
 
    [RFC6033]  Turner, S., "Algorithms for Cryptographic Message Syntax
               (CMS) Encrypted Key Package Content Type", RFC 6033,
@@ -2175,6 +2269,8 @@ Appendix A.  History of Changes
 
    *  Added ML-DSA, Composite ML-DSA, SLH-DSA, and FN-DSA to Section 3
 
+   *  Removed previous Section 4.1.1 in Diffie-Hellman key agreement
+
    *  Added new Section 4.3 for Key Encapsulation Mechanisms containing
       RSA-KEM, ML-KEM, Composite ML-KEM, and FrodoKEM
 
@@ -2221,12 +2317,10 @@ Authors' Addresses
 
 
    Mike Ounsworth
-   Entrust
-   1187 Park Place
-   Minneapolis, MN 55379
-   United States of America
-   Email: mike.ounsworth@entrust.com
-   URI:   https://www.entrust.com
+   Cryptic Forest Software
+   Sioux Lookout
+   Canada
+   Email: mike@ounsworth.ca
 
 
    John Gray
