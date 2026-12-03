@@ -182,15 +182,17 @@ normative:
   RFC9935:
   RFC9936:
   RFC9986:
-  I-D.ietf-lamps-pq-composite-sigs:
-  I-D.ietf-lamps-cms-composite-sigs:
+  RFC10073:
+  RFC10082:
   I-D.ietf-lamps-fn-dsa-certificates:
   I-D.ietf-lamps-cms-fn-dsa:
+  I-D.irtf-cfrg-ml-kem-security-considerations:
   I-D.ietf-lamps-pq-composite-kem:
   I-D.ietf-lamps-cms-composite-kem:
   I-D.longa-cfrg-frodokem:
-  I-D.smyslov-lamps-frodokem-certificates:
-  I-D.chen-lamps-cms-frodokem:
+  I-D.irtf-cfrg-frodokem-security-considerations:
+  I-D.ietf-lamps-frodokem-certificates:
+  I-D.ietf-lamps-cms-frodokem:
 
 --- abstract
 
@@ -604,12 +606,12 @@ used to calculate the certHash in certConf messages MUST be SHA-512.
 
 ## Composite ML-DSA {#C-ML-DSA}
 
-The Composite ML-DSA signature algorithm is defined in {{I-D.ietf-lamps-pq-composite-sigs}}.
+The Composite ML-DSA signature algorithm is defined in {{RFC10073}}.
 
 The Composite ML-DSA signature algorithm combines of ML-DSA ({{ML-DSA}}) with traditional
 algorithms RSASSA-PKCS1-v1.5 ({{RSASig}}), RSASSA-PSS ({{RSASig}}), ECDSA ({{ECDSA}}),
 and EdDSA ({{EdDSA}}) to new PQ/T Hybrid signature algorithms following the
-"Composite Design Philosophy" described in {{Section 2.2 of I-D.ietf-lamps-pq-composite-sigs}}.
+"Composite Design Philosophy" described in {{Section 2.2 of RFC10073}}.
 
 The Composite ML-DSA signature algorithm is identified by the following OIDs:
 
@@ -670,12 +672,12 @@ The Composite ML-DSA signature algorithm is identified by the following OIDs:
       pkix(7) alg(6) 54 }
 ~~~~
 
-Specific conventions to be considered are specified in {{I-D.ietf-lamps-pq-composite-sigs}}
-and {{I-D.ietf-lamps-cms-composite-sigs}}.
+Specific conventions to be considered are specified in {{RFC10073}}
+and {{RFC10082}}.
 
 Note: If the hashAlg field in a certConf message is not present the hash algorithm used to
 calculate the certHash in certConf messages MUST be the Pre-Hash function (PH) as specified
-in {{I-D.ietf-lamps-pq-composite-sigs}} for the respective OID.
+in {{RFC10073}} for the respective OID.
 
 ## SLH-DSA {#SLH-DSA}
 
@@ -1087,8 +1089,8 @@ The algorithm identifier for FrodoKEM using AES128 as pseudorandom generator (PR
       key-encapsulation-mechanism(2) frodokem(7) 8 }
 ~~~~
 
-Specific conventions to be considered are specified in {{I-D.smyslov-lamps-frodokem-certificates}}
-and {{I-D.chen-lamps-cms-frodokem}}.
+Specific conventions to be considered are specified in {{I-D.ietf-lamps-frodokem-certificates}}
+and {{I-D.ietf-lamps-cms-frodokem}}.
 
 
 ## Symmetric Key-Encryption Algorithms {#SymKeyEnc}
@@ -1532,7 +1534,7 @@ in general is difficult to do since there is no academic consensus on how
 to compare the "bits of security" against classical attackers and "qubits
 of security" against quantum attackers.
 
-See {{Appendix B of I-D.smyslov-lamps-frodokem-certificates}}
+See {{Appendix B of I-D.ietf-lamps-frodokem-certificates}}
 Instead of defining the strength of a quantum algorithm in a traditional
 manner using the imprecise notion of bits of security, NIST has defined
 security levels by picking a reference scheme, which NIST expects to offer
