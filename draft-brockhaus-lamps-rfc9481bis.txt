@@ -524,15 +524,14 @@ Table of Contents
 
 3.5.  Composite ML-DSA
 
-   The Composite ML-DSA signature algorithm is defined in
-   [I-D.ietf-lamps-pq-composite-sigs].
+   The Composite ML-DSA signature algorithm is defined in [RFC10073].
 
    The Composite ML-DSA signature algorithm combines of ML-DSA
    (Section 3.4) with traditional algorithms RSASSA-PKCS1-v1.5
    (Section 3.1), RSASSA-PSS (Section 3.1), ECDSA (Section 3.2), and
    EdDSA (Section 3.3) to new PQ/T Hybrid signature algorithms following
    the "Composite Design Philosophy" described in Section 2.2 of
-   [I-D.ietf-lamps-pq-composite-sigs].
+   [RFC10073].
 
    The Composite ML-DSA signature algorithm is identified by the
    following OIDs:
@@ -592,14 +591,13 @@ Table of Contents
          iso(1) org(3) dod(6) internet(1) security(5) mechanisms(5)
          pkix(7) alg(6) 54 }
 
-   Specific conventions to be considered are specified in
-   [I-D.ietf-lamps-pq-composite-sigs] and
-   [I-D.ietf-lamps-cms-composite-sigs].
+   Specific conventions to be considered are specified in [RFC10073] and
+   [RFC10082].
 
    Note: If the hashAlg field in a certConf message is not present the
    hash algorithm used to calculate the certHash in certConf messages
-   MUST be the Pre-Hash function (PH) as specified in
-   [I-D.ietf-lamps-pq-composite-sigs] for the respective OID.
+   MUST be the Pre-Hash function (PH) as specified in [RFC10073] for the
+   respective OID.
 
 3.6.  SLH-DSA
 
@@ -1007,8 +1005,8 @@ Table of Contents
          key-encapsulation-mechanism(2) frodokem(7) 8 }
 
    Specific conventions to be considered are specified in
-   [I-D.smyslov-lamps-frodokem-certificates] and
-   [I-D.chen-lamps-cms-frodokem].
+   [I-D.ietf-lamps-frodokem-certificates] and
+   [I-D.ietf-lamps-cms-frodokem].
 
 4.4.  Symmetric Key-Encryption Algorithms
 
@@ -1432,17 +1430,16 @@ Table of Contents
    consensus on how to compare the "bits of security" against classical
    attackers and "qubits of security" against quantum attackers.
 
-   See Appendix B of [I-D.smyslov-lamps-frodokem-certificates] Instead
-   of defining the strength of a quantum algorithm in a traditional
-   manner using the imprecise notion of bits of security, NIST has
-   defined security levels by picking a reference scheme, which NIST
-   expects to offer notable levels of resistance to both quantum and
-   classical attack.  To wit, a KEM algorithm that achieves NIST PQC
-   security must require computational resources to break IND-CCA
-   security comparable or greater than that required for key search on
-   AES-128, AES-192, and AES-256 for Levels 1, 3, and 5, respectively.
-   Levels 2 and 4 use collision search for SHA-256 and SHA-384 as
-   reference. >
+   See Appendix B of [I-D.ietf-lamps-frodokem-certificates] Instead of
+   defining the strength of a quantum algorithm in a traditional manner
+   using the imprecise notion of bits of security, NIST has defined
+   security levels by picking a reference scheme, which NIST expects to
+   offer notable levels of resistance to both quantum and classical
+   attack.  To wit, a KEM algorithm that achieves NIST PQC security must
+   require computational resources to break IND-CCA security comparable
+   or greater than that required for key search on AES-128, AES-192, and
+   AES-256 for Levels 1, 3, and 5, respectively.  Levels 2 and 4 use
+   collision search for SHA-256 and SHA-384 as reference. >
 
    The overall cryptographic strength of CMP implementations will depend
    on several factors, including:
@@ -1800,13 +1797,6 @@ Table of Contents
               <https://webstore.ansi.org/standards/ascx9/
               ansix9632011r2017>.
 
-   [I-D.chen-lamps-cms-frodokem]
-              Chen, M., Su, L., and G. WANG, "Use of FrodoKEM in the
-              Cryptographic Message Syntax", Work in Progress, Internet-
-              Draft, draft-chen-lamps-cms-frodokem-01, 4 July 2026,
-              <https://datatracker.ietf.org/doc/html/draft-chen-lamps-
-              cms-frodokem-01>.
-
    [I-D.ietf-lamps-cms-composite-kem]
               Van Geest, D., Ounsworth, M., Gray, J., and J. Klaußner,
               "Composite ML-KEM for use in Cryptographic Message Syntax
@@ -1815,21 +1805,19 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
               cms-composite-kem-04>.
 
-   [I-D.ietf-lamps-cms-composite-sigs]
-              Ounsworth, M., Gray, J., Klaußner, J., and D. Van Geest,
-              "Composite Module-Lattice-Based Digital Signature
-              Algorithm (ML-DSA) for use in Cryptographic Message Syntax
-              (CMS)", Work in Progress, Internet-Draft, draft-ietf-
-              lamps-cms-composite-sigs-05, 22 May 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              cms-composite-sigs-05>.
-
    [I-D.ietf-lamps-cms-fn-dsa]
               Van Geest, D. and S. Turner, "Use of the FN-DSA Signature
               Algorithm in the Cryptographic Message Syntax (CMS)", Work
               in Progress, Internet-Draft, draft-ietf-lamps-cms-fn-dsa-
               00, 20 May 2026, <https://datatracker.ietf.org/doc/html/
               draft-ietf-lamps-cms-fn-dsa-00>.
+
+   [I-D.ietf-lamps-cms-frodokem]
+              Chen, M., Su, L., and G. WANG, "Use of FrodoKEM in the
+              Cryptographic Message Syntax", Work in Progress, Internet-
+              Draft, draft-ietf-lamps-cms-frodokem-01, 2 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
+              cms-frodokem-01>.
 
    [I-D.ietf-lamps-fn-dsa-certificates]
               Massimo, J., Kampanakis, P., Turner, S., and B.
@@ -1841,6 +1829,13 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
               fn-dsa-certificates-00>.
 
+   [I-D.ietf-lamps-frodokem-certificates]
+              Smyslov, V., "Internet X.509 Public Key Infrastructure -
+              Algorithm Identifiers for FrodoKEM", Work in Progress,
+              Internet-Draft, draft-ietf-lamps-frodokem-certificates-00,
+              29 October 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-lamps-frodokem-certificates-00>.
+
    [I-D.ietf-lamps-pq-composite-kem]
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
               Fluhrer, "Composite ML-KEM for use in X.509 Public Key
@@ -1849,14 +1844,21 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
               pq-composite-kem-23>.
 
-   [I-D.ietf-lamps-pq-composite-sigs]
-              Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
-              Fluhrer, "Composite Module-Lattice-Based Digital Signature
-              Algorithm (ML-DSA) for use in X.509 Public Key
-              Infrastructure", Work in Progress, Internet-Draft, draft-
-              ietf-lamps-pq-composite-sigs-19, 21 April 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              pq-composite-sigs-19>.
+   [I-D.irtf-cfrg-frodokem-security-considerations]
+              Longa, P., Bos, J. W., Ehlen, S., and D. Stebila,
+              "Security Considerations for FrodoKEM", Work in Progress,
+              Internet-Draft, draft-irtf-cfrg-frodokem-security-
+              considerations-00, 18 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-
+              frodokem-security-considerations-00>.
+
+   [I-D.irtf-cfrg-ml-kem-security-considerations]
+              Fluhrer, S., Dang, Q., Mattsson, J. P., Milner, K., and D.
+              Shiu, "ML-KEM Security Considerations", Work in Progress,
+              Internet-Draft, draft-irtf-cfrg-ml-kem-security-
+              considerations-01, 18 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-ml-
+              kem-security-considerations-01>.
 
    [I-D.longa-cfrg-frodokem]
               Longa, P., Bos, J. W., Ehlen, S., and D. Stebila,
@@ -1865,13 +1867,6 @@ Table of Contents
               frodokem-03, 22 June 2026,
               <https://datatracker.ietf.org/doc/html/draft-longa-cfrg-
               frodokem-03>.
-
-   [I-D.smyslov-lamps-frodokem-certificates]
-              Smyslov, V., "Internet X.509 Public Key Infrastructure -
-              Algorithm Identifiers for FrodoKEM", Work in Progress,
-              Internet-Draft, draft-smyslov-lamps-frodokem-certificates-
-              03, 6 July 2026, <https://datatracker.ietf.org/doc/html/
-              draft-smyslov-lamps-frodokem-certificates-03>.
 
    [ISO.18033-2]
               ISO/IEC, "Information technology -- Security techniques --
@@ -2213,6 +2208,18 @@ Table of Contents
               Forwarding Detection (BFD) Optimized Authentication",
               RFC 9986, DOI 10.17487/RFC9986, June 2026,
               <https://www.rfc-editor.org/rfc/rfc9986>.
+
+   [RFC10073] Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
+              Fluhrer, "Composite Module-Lattice-Based Digital Signature
+              Algorithm (ML-DSA) for Use in X.509 Public Key
+              Infrastructure", RFC 10073, DOI 10.17487/RFC10073,
+              November 2026, <https://www.rfc-editor.org/rfc/rfc10073>.
+
+   [RFC10082] Ounsworth, M., Gray, J., Klaußner, J., and D. Van Geest,
+              "Composite Module-Lattice-Based Digital Signature
+              Algorithm (ML-DSA) for Use in the Cryptographic Message
+              Syntax (CMS)", RFC 10082, DOI 10.17487/RFC10082, November
+              2026, <https://www.rfc-editor.org/rfc/rfc10082>.
 
 10.2.  Informative References
 
