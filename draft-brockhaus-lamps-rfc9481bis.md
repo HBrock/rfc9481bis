@@ -41,15 +41,10 @@ author:
   email: hans.aschauer@siemens.com
   uri: https://www.siemens.com
 - name: Mike Ounsworth
-  org: Entrust
-  abbrev: Entrust
-  street: 1187 Park Place
-  region: MN
-  code: '55379'
-  city: Minneapolis
-  country: United States of America
-  email: mike.ounsworth@entrust.com
-  uri: https://www.entrust.com
+  org: Cryptic Forest Software
+  city: Sioux Lookout
+  country: Canada
+  email: mike@ounsworth.ca
 - name: John Gray
   org: Entrust
   abbrev: Entrust
@@ -82,6 +77,13 @@ informative:
   RFC9481:
   RFC9958:
 normative:
+  ANSI.X9.63:
+    target: https://webstore.ansi.org/standards/ascx9/ansix9632011r2017
+    title: >
+      Public Key Cryptography for the Financial Services Industry - Key Agreement and Key Transport Using Elliptic Curve Cryptography
+    author:
+    - org: ANSI
+    date: 2017-02
   ISO.18033-2:
     target: https://www.iso.org/standard/37971.html
     title: >
@@ -153,6 +155,7 @@ normative:
   RFC5754:
   RFC5756:
   RFC5758:
+  RFC5869:
   RFC6033:
   RFC8017:
   RFC8018:
@@ -238,6 +241,8 @@ The updates made in this document include the following changes:
 * Added SHA3 to {{SHA3-SHAKE}}, {{RSASig}}, {{ECDSA}}, and {{RSAEnc}}
 
 * Added ML-DSA, Composite ML-DSA, SLH-DSA, and FN-DSA to {{Sig}}
+
+* Removed Diffie-Hellman from {{KeyMan}}
 
 * Added RSA-KEM, ML-KEM, and Composite ML-KEM to the new {{KEM}}
 
@@ -803,9 +808,9 @@ Wrapped content-encryption keys are located in the:
 
 ### Diffie-Hellman {#DH}
 
-The Diffie-Hellman (DH) key agreement is defined in {{RFC2631}} and
-SHALL be used in the ephemeral-static variants, as specified in
-{{RFC3370}}. Static-static variants SHALL NOT be used.
+The Diffie-Hellman (DH) key agreement is defined in {{RFC2631}} and SHALL be used
+in the ephemeral-static variants, as specified in {{RFC3370}}. Static-static variants
+SHALL NOT be used.
 
 The DH key agreement algorithm is identified by the following OID:
 
@@ -814,8 +819,7 @@ The DH key agreement algorithm is identified by the following OID:
       us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) alg(3) 5 }
 ~~~~
 
-Specific conventions to be considered are specified in {{RFC3370}}.
-
+Specific conventions to be considered are specified in {{Section 4.1 of RFC3370}}.
 
 ### ECDH {#ECDH}
 
@@ -938,7 +942,7 @@ This section provides references to object identifiers and conventions for key
 encapsulation mechanism algorithms to be employed by CMP implementations.
 
 In [CMS KEM Recipient Info](#RFC9629), the shared-secret value is input to a key
-derivation function (KDF), {{KDFKEM}}, to compute a key-encryption key and wrap, {{SymKeyEnc}},
+derivation function (KDF), {{KDF-KA-KEM}}, to compute a key-encryption key and wrap, {{SymKeyEnc}},
 a symmetric content-encryption key with the key-encryption key. In this way, both sides
 end up with the same symmetric key to be used in CMP for MAC-based protection or to encrypt
 a certificate, a private key, a POP challenge, or a revocation passphrase.
@@ -1092,18 +1096,20 @@ and {{I-D.chen-lamps-cms-frodokem}}.
 This section provides references to object identifiers and conventions for
 symmetric key-encryption algorithms to be employed by CMP implementations.
 
-The symmetric key-encryption algorithm is referenced in {{AlgProfLWP}} and in
-the [Lightweight CMP Profile](#RFC9483) as KM_KW_ALG.
+The symmetric key-encryption algorithm is referenced in {{AlgProfLWP}} and
+in the [Lightweight CMP Profile](#RFC9483) as KM_KW_ALG an.
 
-As the symmetric key-encryption key management technique is not used
-by CMP, the symmetric key-encryption algorithm is only needed when
-using the key agreement, password, or KEM-based key management technique
-with [CMS EnvelopedData](#RFC5652){{RFC9629}}.
+Symmetric key-encryption algorithms are only used in [CMP](#RFC9810) when
+using CMS EnvelopedData together with Key Agreement Recipient Info {{RFC5652}},
+CMS Password Recipient Info {{RFC5652}}, or CMS KEM Recipient Info {{RFC9629}}.
 
 Key wrap algorithm identifiers are located in the:
 
-* keyEncryptionAlgorithm field of KeyTransRecipientInfo, KeyAgreeRecipientInfo,
-  and PasswordRecipientInfo
+* KeyWrapAlgorithm OID in the parameters field of the
+  KeyEncryptionAlgorithmIdentifier in keyEncryptionAlgorithm of
+  KeyAgreeRecipientInfo (see {{KeyAgree}})
+
+* keyEncryptionAlgorithm field of PasswordRecipientInfo
 
 * wrap field of KEMRecipientInfo and CMSORIforKEMOtherInfo.
 
@@ -1115,11 +1121,10 @@ Wrapped content-encryption keys are located in the:
 
 ### AES Key Wrap {#AESWrap}
 
-The AES encryption algorithm is defined in
-[FIPS Pub 197](#NIST.FIPS.197), and the key wrapping is defined in
-{{RFC3394}}.
+The AES encryption algorithm is defined in [FIPS Pub 197](#NIST.FIPS.197),
+and the key wrapping is defined in {{RFC3394}}.
 
-AES key encryption has the algorithm identifier:
+The algorithm identifier for AES key encryption algorithm are:
 
 ~~~~ asn.1
    id-aes128-wrap OBJECT IDENTIFIER ::= { joint-iso-itu-t(2)
@@ -1133,13 +1138,8 @@ AES key encryption has the algorithm identifier:
       nistAlgorithm(4) aes(1) 45 }
 ~~~~
 
-The underlying encryption functions for the key wrap and
-content-encryption algorithms (as specified in {{Enc}}) and the key
-sizes for the two algorithms MUST be the same (e.g., AES-128 key wrap
-algorithm with AES-128 content-encryption algorithm); see {{RFC6033}}.
-
-Further conventions to be considered for AES key wrap are specified in
-{{RFC3394}} and {{RFC3565}}.
+Specific conventions to be considered for AES key wrap are specified in
+{{RFC3565}}.
 
 ## Key Derivation Algorithms {#KDF}
 
@@ -1150,12 +1150,13 @@ The key derivation algorithm is referenced in {{AlgProfLWP}} and in the
 [Lightweight CMP Profile](#RFC9483) as KM_KD_ALG.
 
 Key derivation algorithms are only used in [CMP](#RFC9810) when using CMS
-EnvelopedData together with [CMS Password Recipient Info](#RFC5652) or
-together with [CMS KEM Recipient Info](#RFC9629).
+EnvelopedData together with CMS Password Recipient Info {{RFC5652}} or
+CMS KEM Recipient Info {{RFC9629}}.
 
 ### Key Derivation with Password Recipient Info {#KDFPW}
 
-Key derivation algorithm identifiers are located in the:
+Key derivation algorithm identifiers for use with with CMS Password
+Recipient Info {{RFC5652}} are located in the:
 
 * keyDerivationAlgorithm field of PasswordRecipientInfo.
 
@@ -1178,23 +1179,108 @@ PBKDF2 has the algorithm identifier:
 Further conventions to be considered for PBKDF2 are specified in
 {{RFC3370}} and {{RFC8018}}.
 
-### Key Derivation with KEM Recipient Info {#KDFKEM}
+### Key Derivation with Key Agreement and KEM Recipient Info {#KDF-KA-KEM}
 
-Key derivation algorithm identifiers are located in the:
+Key derivation algorithm identifiers for use with CMS KEM Recipient Info
+{{RFC9629}} are located in the:
 
-* kdf field of KemBMParameter and KEMRecipientInfo.
+* keyEncryptionAlgorithm field of KeyAgreeRecipientInfo (combined OID of key
+  agreement and KDF, see {{KeyAgree}})
+
+* kdf field of KemBMParameter and KEMRecipientInfo
+
+#### ANSI-X9.63-KDF {#X963}
+
+ANSI-X9.63-KDF key derivation function is based on a one-way hash function
+defined in [American National Standard X9.63](#ANSI.X9.63).
+
+ANSI-X9.63-KDF key derivation function algorithm is identified in the OID
+of the key agreement algorithm, see {{KeyAgree}}.
+
+Further conventions to be considered for HKDF are specified in {{RFC8418}}.
 
 #### HKDF with SHA2 and SHA3 {#HKDF}
 
-{{RFC8619}}, {{RFC9709}}, and {{RFC9688}}
+HMAC-based Key Derivation Function (HKDF) is based on a one-way hash function and
+described in {{RFC5869}}. HKDF is comprised of two steps: HKDF-Extract followed by
+HKDF-Expand.
+
+HKDF with SHA3 has the algorithm identifier:
+
+~~~~ asn.1
+   id-alg-hkdf-with-sha3-224 OBJECT IDENTIFIER ::= { iso(1)
+      member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      id-smime(16) alg(3) 32 }
+   id-alg-hkdf-with-sha3-256 OBJECT IDENTIFIER ::= { iso(1)
+      member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      id-smime(16) alg(3) 33 }
+   id-alg-hkdf-with-sha3-384 OBJECT IDENTIFIER ::= { iso(1)
+      member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      id-smime(16) alg(3) 34 }
+   id-alg-hkdf-with-sha3-512 OBJECT IDENTIFIER ::= { iso(1)
+      member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      id-smime(16) alg(3) 35 }
+~~~~
+
+Further conventions to be considered for HKDF with SHA3 are specified in {{RFC9688}}
+and {{RFC8418}}.
+
+The attack described in {{RFC9709}} does not apply to usage of CMS in CMP as long
+as signature or HMAC-based message protection protects against the manipulation
+of algorithms used in CMS. However, the HKDF variants described may still be used.
+
+~~~~ asn.1
+   id-alg-cek-hkdf-sha256 OBJECT IDENTIFIER ::= { iso(1)
+      member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      id-smime(16) alg(3) 31 }
+~~~~
+
+Further conventions to be considered for this variant of HKDF are specified
+in {{RFC9709}}.
 
 #### KMAC128 and KMAC256 as KDF {#KMAC-KDF}
 
 {{RFC9688}}
+Password-based key derivation function 2 (PBKDF2) is defined in {{RFC8018}}.
 
-#### KDF2 and KDF3 with SHA3 {#KDF-SHA3}
+PBKDF2 has the algorithm identifier:
+
+~~~~ asn.1
+   id-PBKDF2 OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
+      rsadsi(113549) pkcs(1) pkcs-5(5) 12 }
+~~~~
+
+Further conventions to be considered for PBKDF2 are specified in
+{{RFC3370}} and {{RFC8018}}.
+
+#### KDF2 and KDF3 with SHA2 and SHA3 {#KDF-SHA}
 
 {{RFC9688}}
+
+{{Appendix B.2 of RFC5990}}
+   The object identifier for KDF2 (see [ANS-X9.44]) is:
+
+      id-kdf-kdf2 OID ::= { x9-44-components kdf2(1) }
+
+   The object identifier for KDF3 (see [ANS-X9.44]) is:
+
+      id-kdf-kdf3 OID ::= { x9-44-components kdf3(2) }
+
+   The associated parameters identify the underlying hash function.  For
+   alignment with ANS X9.44, the hash function MUST be an ASC
+   X9-approved hash function, like.  However, other hash functions MAY be used
+   with CMS.
+Password-based key derivation function 2 (PBKDF2) is defined in {{RFC8018}}.
+
+PBKDF2 has the algorithm identifier:
+
+~~~~ asn.1
+   id-PBKDF2 OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
+      rsadsi(113549) pkcs(1) pkcs-5(5) 12 }
+~~~~
+
+Further conventions to be considered for PBKDF2 are specified in
+{{RFC3370}} and {{RFC8018}}.
 
 
 # Content-Encryption Algorithms {#Enc}
@@ -1314,7 +1400,7 @@ Specific conventions to be considered for PBMAC1 are specified in
 Symmetric key-based message authentication code (MAC) algorithms are used
 for deriving the symmetric encryption key when using PBKDF2, as described
 in {{PBKDF2}}, with password-based MAC, as described in {{PBMac}}, and with
-kem-based MAC, as described in {{KDFKEM}}.
+kem-based MAC, as described in {{KDF-KA-KEM}}.
 
 MAC algorithm identifiers are located in the:
 
@@ -1674,6 +1760,8 @@ Changes from 00 -> 01:
 * Added SHA3 to Sections 2.2, 3.1, 3.2, and 4.2.1
 
 * Added ML-DSA, Composite ML-DSA, SLH-DSA, and FN-DSA to Section 3
+
+* Removed previous Section 4.1.1 in Diffie-Hellman key agreement
 
 * Added new Section 4.3 for Key Encapsulation Mechanisms containing RSA-KEM, ML-KEM,
   Composite ML-KEM, and FrodoKEM
