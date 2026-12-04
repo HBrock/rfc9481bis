@@ -3,7 +3,7 @@ v: 3
 docname: draft-brockhaus-lamps-rfc9481bis-latest
 cat: std
 obsoletes: '9481'
-updates: '9810'
+updates: '9483 9810'
 consensus: 'true'
 submissiontype: IETF
 lang: en
