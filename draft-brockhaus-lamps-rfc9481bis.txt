@@ -5,11 +5,11 @@
 lamps                                                       H. Brockhaus
 Internet-Draft                                               H. Aschauer
 Obsoletes: 9481 (if approved)                                    Siemens
-Updates: 9810 (if approved)                                 M. Ounsworth
+Updates: 9483 9810 (if approved)                            M. Ounsworth
 Intended status: Standards Track                 Cryptic Forest Software
-Expires: 6 June 2027                                             J. Gray
+Expires: 7 June 2027                                             J. Gray
                                                                  Entrust
-                                                         3 December 2026
+                                                         4 December 2026
 
 
             Certificate Management Protocol (CMP) Algorithms
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -1840,9 +1840,9 @@ Table of Contents
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
               Fluhrer, "Composite ML-KEM for use in X.509 Public Key
               Infrastructure", Work in Progress, Internet-Draft, draft-
-              ietf-lamps-pq-composite-kem-23, 14 October 2026,
+              ietf-lamps-pq-composite-kem-24, 4 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              pq-composite-kem-23>.
+              pq-composite-kem-24>.
 
    [I-D.irtf-cfrg-frodokem-security-considerations]
               Longa, P., Bos, J. W., Ehlen, S., and D. Stebila,
