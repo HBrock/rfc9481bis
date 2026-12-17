@@ -7,9 +7,9 @@ Internet-Draft                                               H. Aschauer
 Obsoletes: 9481 (if approved)                                    Siemens
 Updates: 9483 9810 (if approved)                            M. Ounsworth
 Intended status: Standards Track                 Cryptic Forest Software
-Expires: 7 June 2027                                             J. Gray
+Expires: 20 June 2027                                            J. Gray
                                                                  Entrust
-                                                         4 December 2026
+                                                        17 December 2026
 
 
             Certificate Management Protocol (CMP) Algorithms
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -614,44 +614,44 @@ Table of Contents
 
       id-slh-dsa-sha2-128s OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 20 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 20 }
       id-slh-dsa-sha2-128f OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 21 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 21 }
       id-slh-dsa-sha2-192s OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 22 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 22 }
       id-slh-dsa-sha2-192f OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 23 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 23 }
       id-slh-dsa-sha2-256s OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 24 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 24 }
       id-slh-dsa-sha2-256f OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 25 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 25 }
 
    The Pure SLH-DSA signature algorithm using SHAKE is identified by the
    following OIDs:
 
       id-slh-dsa-shake-128s OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 26 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 26 }
       id-slh-dsa-shake-128f OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 27 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 27 }
       id-slh-dsa-shake-192s OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 28 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 28 }
       id-slh-dsa-shake-192f OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 29 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 29 }
       id-slh-dsa-shake-256s OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 30 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 30 }
       id-slh-dsa-shake-256f OBJECT IDENTIFIER ::= {
          joint-iso-itu-t(2) country(16) us(840) organization(1)
-         gov(101) csor(3) sigAlg(4) 31 }
+         gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 31 }
 
    Specific conventions to be considered are specified in [RFC9909] and
    [RFC9814].
@@ -1832,9 +1832,9 @@ Table of Contents
    [I-D.ietf-lamps-frodokem-certificates]
               Smyslov, V., "Internet X.509 Public Key Infrastructure -
               Algorithm Identifiers for FrodoKEM", Work in Progress,
-              Internet-Draft, draft-ietf-lamps-frodokem-certificates-00,
-              29 October 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-lamps-frodokem-certificates-00>.
+              Internet-Draft, draft-ietf-lamps-frodokem-certificates-01,
+              14 December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-lamps-frodokem-certificates-01>.
 
    [I-D.ietf-lamps-pq-composite-kem]
               Ounsworth, M., Gray, J., Pala, M., Klaußner, J., and S.
@@ -1864,9 +1864,9 @@ Table of Contents
               Longa, P., Bos, J. W., Ehlen, S., and D. Stebila,
               "FrodoKEM: key encapsulation from learning with errors",
               Work in Progress, Internet-Draft, draft-longa-cfrg-
-              frodokem-03, 22 June 2026,
+              frodokem-04, 5 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-longa-cfrg-
-              frodokem-03>.
+              frodokem-04>.
 
    [ISO.18033-2]
               ISO/IEC, "Information technology -- Security techniques --
