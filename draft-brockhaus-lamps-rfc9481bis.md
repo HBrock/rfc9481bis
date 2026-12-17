@@ -692,22 +692,22 @@ The Pure SLH-DSA signature algorithm using SHA2 is identified by the following O
 ~~~~ asn.1
    id-slh-dsa-sha2-128s OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 20 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 20 }
    id-slh-dsa-sha2-128f OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 21 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 21 }
    id-slh-dsa-sha2-192s OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 22 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 22 }
    id-slh-dsa-sha2-192f OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 23 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 23 }
    id-slh-dsa-sha2-256s OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 24 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 24 }
    id-slh-dsa-sha2-256f OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 25 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 25 }
 ~~~~
 
 The Pure SLH-DSA signature algorithm using SHAKE is identified by the
@@ -716,22 +716,22 @@ following OIDs:
 ~~~~ asn.1
    id-slh-dsa-shake-128s OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 26 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 26 }
    id-slh-dsa-shake-128f OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 27 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 27 }
    id-slh-dsa-shake-192s OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 28 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 28 }
    id-slh-dsa-shake-192f OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 29 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 29 }
    id-slh-dsa-shake-256s OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 30 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 30 }
    id-slh-dsa-shake-256f OBJECT IDENTIFIER ::= {
       joint-iso-itu-t(2) country(16) us(840) organization(1)
-      gov(101) csor(3) sigAlg(4) 31 }
+      gov(101) csor(3) nistAlgorithms(4) sigAlg(3) 31 }
 ~~~~
 
 Specific conventions to be considered are specified in {{RFC9909}} and {{RFC9814}}.
